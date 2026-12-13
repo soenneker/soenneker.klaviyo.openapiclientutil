@@ -18,12 +18,13 @@ public sealed class KlaviyoOpenApiClientUtil : IKlaviyoOpenApiClientUtil
 
     public KlaviyoOpenApiClientUtil(IKlaviyoOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<KlaviyoOpenApiClient>(async token =>
+        _client = new AsyncSingleton<KlaviyoOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IKlaviyoOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             Uri baseAddress = httpClient.BaseAddress ?? throw new InvalidOperationException("The Klaviyo HTTP client requires a base address.");
-            var authenticationProvider = new KlaviyoAuthenticationProvider(configuration, baseAddress);
+            var authenticationProvider = new KlaviyoAuthenticationProvider(config, baseAddress);
             var requestAdapter = new HttpClientRequestAdapter(authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = baseAddress.AbsoluteUri.TrimEnd('/')
