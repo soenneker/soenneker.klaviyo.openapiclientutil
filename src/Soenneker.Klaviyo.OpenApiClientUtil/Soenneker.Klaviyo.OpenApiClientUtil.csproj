@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Klaviyo.HttpClients" Version="11.0.78" />
+        <PackageReference Include="Soenneker.Klaviyo.HttpClients" Version="11.0.79" />
         <PackageReference Include="Soenneker.Klaviyo.OpenApiClient" Version="11.0.34" />
     </ItemGroup>
 </Project>
